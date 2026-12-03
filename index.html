@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelo | Private Cinema & Memory Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CINEMA FILM GRAIN & AMBIENT BOKEH CANVAS -->
+    <div class="film-grain"></div>
+    <canvas id="ambientParticles" class="ambient-particles"></canvas>
+
+    <!-- FLOATING MINI SOUNDTRACK BAR (VISIBLE ON SCREENS 3–5) -->
+    <div id="floatingAudioBar" class="floating-audio-bar hidden">
+        <button id="floatPlayBtn" class="float-icon-btn" onclick="toggleGlobalMusic()" title="Play / Pause">❚❚</button>
+        <div class="float-track-meta">
+            <span id="floatTrackName">Our Soundtrack ♥</span>
+            <input type="range" id="floatVolumeSlider" min="0" max="1" step="0.02" value="0.85" oninput="setGlobalVolume(this.value)" title="Volume">
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN 1: NOIR CINEMA ACCESS GATE
+         ========================================================= -->
+    <section id="passwordScreen" class="screen password-screen">
+        <div class="cinema-viewfinder" id="viewfinderTilt">
+            <span class="vf-corner tl"></span>
+            <span class="vf-corner tr"></span>
+            <span class="vf-corner bl"></span>
+            <span class="vf-corner br"></span>
+
+            <div class="vf-hud-top">
+                <span class="rec-dot"><i></i> REC 24FPS</span>
+                <span>REEL 12 · 08 · 26</span>
+            </div>
+
+            <div class="password-box" id="passwordBox">
+                <p class="small-label">PRIVATE SCREENING · ARCHIVE NO. 08</p>
+
+                <h1 class="brand-title">ANGELO<span class="accent">.</span></h1>
+
+                <p class="sub-label">Photography · Cinematography · Stories</p>
+
+                <div class="gold-ornament">
+                    <span></span><i>✦</i><span></span>
+                </div>
+
+                <p class="welcome-text">A quiet little world built frame by frame for one person.</p>
+
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="ENTER ACCESS KEY"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button class="luxury-btn" onclick="checkPassword()">
+                    <span>UNLOCK ARCHIVE</span>
+                </button>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <p class="footer-note">DIRECTED &amp; CRAFTED WITH LOVE · EST. 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: INTERACTIVE TONEARM VINYL TURNTABLE
+         ========================================================= -->
+    <section id="musicScreen" class="screen music-screen hidden">
+        <div class="glass-card music-box">
+            <p class="small-label">SOUNDTRACK · TRACK 01</p>
+
+            <div class="turntable-deck">
+                <div class="vinyl-disc" id="vinylDisc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-sheen"></div>
+                    <div class="vinyl-label">
+                        <span>A &amp; A</span>
+                        <small>♥</small>
+                    </div>
+                    <div class="vinyl-spindle"></div>
+                </div>
+                <!-- METALLIC TONEARM -->
+                <div class="tonearm-assembly" id="tonearmAssembly">
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-rod"></div>
+                    <div class="tonearm-head"></div>
+                </div>
+            </div>
+
+            <h2>Set the mood first...</h2>
+
+            <p class="music-text">
+                Turn your volume up a little. Drop the needle on this track before stepping inside what I made for you. <span class="heart">♥</span>
+            </p>
+
+            <button id="playSongBtn" class="luxury-btn" onclick="toggleSong()">▶ DROP THE NEEDLE</button>
+
+            <div class="music-eq-row">
+                <div class="mini-eq" id="musicEq">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p id="musicStatus" class="music-status">Needle resting off the record...</p>
+            </div>
+
+            <button id="continueBtn" class="continue-btn hidden" onclick="showBirthdayScreen()">
+                STEP INSIDE ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: ROMANTIC SURPRISE REVEAL
+         ========================================================= -->
+    <section id="birthdayScreen" class="screen birthday-screen hidden">
+        <div class="rose-glass-card birthday-content">
+            <p class="birthday-small">A WORLD MADE JUST FOR YOU</p>
+
+            <div class="floating-heart">♥</div>
+
+            <h1 class="birthday-title">Ashely, <em>my love</em></h1>
+
+            <div class="rose-divider"></div>
+
+            <p class="birthday-message">
+                Distance never stopped me from wanting to celebrate every piece of who you are. Some surprises are worth waiting for—and this one was made only for your eyes.
+            </p>
+
+            <p class="birthday-signature">Forever yours, Angelo ♥</p>
+
+            <button class="open-surprise-btn" onclick="showSecondBirthdayScreen()">
+                OPEN YOUR BIRTHDAY SURPRISE ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: DECEMBER 8 BIRTHDAY TRIBUTE + WISH CANDLE
+         ========================================================= -->
+    <section id="secondBirthdayScreen" class="screen second-birthday-screen hidden">
+        <div class="velvet-card second-birthday-content">
+            <p class="small-label">DECEMBER 8 · TODAY IS ALL ABOUT YOU</p>
+
+            <h1>Happy Birthday,<br><em>Ashely!</em> <span class="heart">♥</span></h1>
+
+            <p class="second-message">
+                Another year of your laugh, your kindness, and your light. Out of every frame I could ever capture, you remain my favorite story.
+            </p>
+
+            <!-- INTERACTIVE BIRTHDAY WISH CANDLE -->
+            <div class="wish-candle-box" id="wishCandleBox" onclick="blowOutCandle()">
+                <div class="candle-stage">
+                    <div class="candle-flame" id="candleFlame"></div>
+                    <div class="candle-smoke" id="candleSmoke">~</div>
+                    <div class="candle-body"></div>
+                </div>
+                <p class="candle-prompt" id="candlePrompt">✨ Close your eyes, make a wish, then tap the flame to blow it out ✨</p>
+            </div>
+
+            <!-- LIVE TICKING LOVE CLOCK -->
+            <div class="love-counter-pill">
+                <span class="counter-label">EVERY SECOND LOVING YOU ACROSS THE MILES</span>
+                <strong id="liveLoveClock">Calculating our time together...</strong>
+            </div>
+
+            <button class="memory-book-btn" onclick="showMemoryBookScreen()">
+                OPEN OUR LITTLE MEMORY BOOK ♡
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: 3D LEATHER & GOLD FOIL MEMORY BOOK
+         ========================================================= -->
+    <section id="memoryBookScreen" class="screen memory-book-screen hidden">
+
+        <div class="memory-book-content" id="memoryBookContent">
+
+            <p class="small-label" id="bookTopLabel">CHAPTERS OF US · TAP COVER TO OPEN</p>
+
+            <h1 id="bookMainTitle">Our Memory Book ♡</h1>
+
+            <div class="camera-stage" id="cameraStage">
+                <div class="book-container" id="bookContainer">
+
+                    <div class="book-open is-closed" id="bookOpen">
+
+                        <!-- CENTER SPINE CREASE -->
+                        <div class="book-spine" id="bookSpine"></div>
+
+                        <!-- LEFT PAGE: POLAROID PHOTO -->
+                        <div class="book-page left-page" id="leftPage">
+                            <div class="single-polaroid" onclick="openPhotoModal()" title="Tap to enlarge photo">
+                                <div class="polaroid-washi"></div>
+                                <div class="photo-slot" id="pagePhotoSlot">Photo 1</div>
+                                <p class="polaroid-caption" id="pageCaption">Memory #1</p>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT PAGE: STORY DESCRIPTION -->
+                        <div class="book-page right-page" id="rightPage">
+                            <div class="story-content">
+                                <p class="page-number" id="pageIndicator">PAGE 1 OF 5</p>
+                                <div class="story-divider"></div>
+                                <p class="story-text" id="pageDescription">put your descrip here</p>
+                                <p class="story-sign">♥</p>
+                            </div>
+                        </div>
+
+                        <!-- HINGED GOLD-FOIL FRONT COVER -->
+                        <div class="book-cover-flap" id="bookCover" onclick="openMemoryBook()">
+                            <div class="cover-front">
+                                <div class="book-cover-content">
+                                    <span class="foil-bracket tl"></span>
+                                    <span class="foil-bracket tr"></span>
+                                    <span class="foil-bracket bl"></span>
+                                    <span class="foil-bracket br"></span>
+
+                                    <p class="book-small-title">A PRIVATE ANTHOLOGY</p>
+
+                                    <h2>Our Little<br><em>Forever</em></h2>
+
+                                    <div class="book-heart">♥</div>
+
+                                    <p class="book-names">ANGELO &amp; ASHELY</p>
+                                    <span class="tap-cover-hint">tap to open book</span>
+                                </div>
+                            </div>
+                            <div class="cover-inside"></div>
+                        </div>
+
+                        <!-- 3D FLIPPING PAPER SHEET OVERLAY -->
+                        <div class="flip-sheet" id="flipSheet">
+                            <div class="flip-face flip-front" id="flipFront"></div>
+                            <div class="flip-face flip-back" id="flipBack"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PAGE TURN CONTROLS -->
+            <div class="page-controls hidden" id="pageControls">
+                <button class="page-btn" id="prevPageBtn" onclick="turnPage(-1)" disabled>← PREV</button>
+                <span class="page-dots" id="pageDots">● ○ ○ ○ ○</span>
+                <button class="page-btn" id="nextPageBtn" onclick="turnPage(1)">NEXT →</button>
+            </div>
+
+            <p class="book-instruction" id="bookInstruction">
+                Tap the photo on the left page anytime for a closer look (or swipe pages).
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         SCREEN 6: BLOOMING FLORAL ENVELOPE & SUNLIT SCRAPBOOK DESK
+         ========================================================= -->
+    <section id="floralScrapbookScreen" class="floral-scrapbook-screen hidden">
+
+        <!-- STAGE 1: CREAM CANVAS + KRAFT WAX-SEALED ENVELOPE + BLOOMING BOUQUET -->
+        <div class="bloom-stage" id="bloomStage">
+            <p class="envelope-pre-label">ONE FINAL LETTER FOR YOU</p>
+
+            <div class="kraft-envelope-card" id="kraftEnvelopeCard" onclick="triggerFloralBloom()">
+                <div class="kraft-back"></div>
+
+                <div class="envelope-bouquet-peek" id="envelopeBouquetPeek">
+                    <span>🌸</span><span>🌹</span><span>🌷</span><span>🌺</span><span>🌼</span>
+                </div>
+
+                <div class="kraft-pocket"></div>
+                <div class="kraft-flap" id="kraftFlap"></div>
+                <div class="kraft-wax-seal" id="kraftWaxSeal">♥</div>
+            </div>
+
+            <p class="tap-to-open-label" id="tapToOpenLabel">tap the wax seal to break it open</p>
+
+            <!-- FULL-SCREEN BLOOMING BOUQUET BURST -->
+            <div class="bouquet-burst-layer" id="bouquetBurstLayer">
+                <div class="bouquet-ring ring-outer">
+                    <span class="petal-bloom b1">🌸</span>
+                    <span class="petal-bloom b2">🌹</span>
+                    <span class="petal-bloom b3">🌺</span>
+                    <span class="petal-bloom b4">🌷</span>
+                    <span class="petal-bloom b5">🌸</span>
+                    <span class="petal-bloom b6">🌹</span>
+                    <span class="petal-bloom b7">🌺</span>
+                    <span class="petal-bloom b8">🌷</span>
+                    <span class="petal-bloom b9">🌸</span>
+                    <span class="petal-bloom b10">🌹</span>
+                    <span class="petal-bloom b11">🌺</span>
+                    <span class="petal-bloom b12">🌷</span>
+                </div>
+                <div class="bouquet-ring ring-mid">
+                    <span class="petal-bloom m1">🌹</span>
+                    <span class="petal-bloom m2">🌸</span>
+                    <span class="petal-bloom m3">🌷</span>
+                    <span class="petal-bloom m4">🌺</span>
+                    <span class="petal-bloom m5">🌹</span>
+                    <span class="petal-bloom m6">🌸</span>
+                    <span class="petal-bloom m7">🌷</span>
+                    <span class="petal-bloom m8">🌺</span>
+                </div>
+                <div class="bouquet-center-cluster">💐</div>
+            </div>
+        </div>
+
+        <!-- STAGE 2: SUNLIT CURSIVE SCRAPBOOK DESK -->
+        <div class="scrapbook-desk hidden" id="scrapbookDesk">
+            <div class="desk-container">
+
+                <div class="desk-header-greeting">
+                    <span>Written from the heart</span>
+                    <h2>For My Dearest Ashely ♥</h2>
+                </div>
+
+                <!-- 1. SPOTIFY-STYLE NOW PLAYING CARD -->
+                <div class="desk-spotify-card">
+                    <div class="spotify-album-art">♥</div>
+                    <div class="spotify-meta">
+                        <span class="spotify-badge">OUR SOUNDTRACK</span>
+                        <h3 id="deskSongTitle">For Ashely</h3>
+                        <p id="deskSongArtist">Angelo</p>
+                    </div>
+                    <button class="spotify-play-circle" id="deskMusicToggleBtn" onclick="toggleDeskMusic()">❚❚</button>
+                </div>
+
+                <!-- 2. VOICE NOTE PILL ("A note from Angelo - click here so I can read it for you") -->
+                <div class="voice-note-pill" id="voiceNotePill" onclick="playVoiceLetter()">
+                    <button class="voice-pill-play" id="voicePillPlayIcon" type="button">▶</button>
+                    <div class="voice-pill-info">
+                        <span class="voice-pill-title">A note from Angelo</span>
+                        <span class="voice-pill-sub" id="voicePillSub">click here so I can read it for you ♥</span>
+                    </div>
+                    <div class="voice-waveform" id="voiceWaveform">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                    <span class="voice-timer" id="voiceTimer">0:00</span>
+                </div>
+
+                <!-- 3. TWO-PAGE VINTAGE LETTER SHEETS (letter.png + letter2.png) -->
+                <div class="desk-letter-pages">
+                    <div class="desk-letter-wrapper page-one">
+                        <div class="desk-tape tape-top-left"></div>
+                        <div class="desk-tape tape-top-right"></div>
+                        <img src="letter.png" alt="Love Letter Page 1" class="desk-letter-image">
+                        <span class="letter-page-tag">Page 1 of 2</span>
+                    </div>
+
+                    <div class="desk-letter-wrapper page-two">
+                        <div class="desk-tape tape-top-left"></div>
+                        <div class="desk-tape tape-top-right"></div>
+                        <img src="letter2.png" alt="Love Letter Page 2" class="desk-letter-image">
+                        <span class="letter-page-tag">Page 2 of 2 ♥</span>
+                    </div>
+                </div>
+
+                <!-- 4. INTERACTIVE "SCRATCH ME" POLAROID MEMORIES -->
+                <div class="desk-scratch-section">
+                    <p class="desk-section-hint">✨ rub the silver foil with your finger to reveal our snapshots ✨</p>
+
+                    <div class="scratch-polaroids-grid">
+                        <!-- Scratch Card 1 -->
+                        <div class="scratch-polaroid-card" style="--tilt: -3deg;">
+                            <div class="scratch-photo-box">
+                                <div class="scratch-underneath">
+                                    <img src="scratch1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="scratch-fallback">Photo 1</span>
+                                </div>
+                                <canvas class="scratch-canvas" width="220" height="220"></canvas>
+                            </div>
+                            <p class="scratch-caption">Memory #1 ♥</p>
+                        </div>
+
+                        <!-- Scratch Card 2 -->
+                        <div class="scratch-polaroid-card" style="--tilt: 2.5deg;">
+                            <div class="scratch-photo-box">
+                                <div class="scratch-underneath">
+                                    <img src="scratch2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="scratch-fallback">Photo 2</span>
+                                </div>
+                                <canvas class="scratch-canvas" width="220" height="220"></canvas>
+                            </div>
+                            <p class="scratch-caption">Memory #2 ♥</p>
+                        </div>
+
+                        <!-- Scratch Card 3 -->
+                        <div class="scratch-polaroid-card" style="--tilt: -2deg;">
+                            <div class="scratch-photo-box">
+                                <div class="scratch-underneath">
+                                    <img src="scratch3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="scratch-fallback">Photo 3</span>
+                                </div>
+                                <canvas class="scratch-canvas" width="220" height="220"></canvas>
+                            </div>
+                            <p class="scratch-caption">Memory #3 ♥</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ANIMATED MEMORY MAP CARD (DAVAO CITY <-> SIBALOM, ANTIQUE) -->
+                <div class="desk-memory-map-card">
+                    <div class="map-card-header">
+                        <span class="map-card-title">Memory map</span>
+                        <span class="map-card-miles">Davao City ✈ Sibalom, Antique</span>
+                    </div>
+                    <div class="map-visual-area">
+                        <svg viewBox="0 0 360 150" class="love-route-svg">
+                            <path id="flightArc" d="M 85 48 Q 180 12 275 102" fill="none" stroke="#c85c72" stroke-width="2" stroke-dasharray="5 5"/>
+                            <circle cx="85" cy="48" r="6" fill="#c85c72"/>
+                            <circle cx="275" cy="102" r="6" fill="#c85c72"/>
+                            <!-- Animated glowing dot traveling along route -->
+                            <circle r="5" fill="#8e3b46">
+                                <animateMotion dur="4.5s" repeatCount="indefinite" path="M 275 102 Q 180 12 85 48" />
+                            </circle>
+                        </svg>
+                        <div class="map-pin pin-antique">
+                            <strong>Sibalom, Antique</strong>
+                            <span>Where my heart is ♥</span>
+                        </div>
+                        <div class="map-pin pin-davao">
+                            <strong>Davao City</strong>
+                            <span>Counting the days ♥</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. INTERACTIVE "OPEN WHEN..." KEEPSAKE POCKETS -->
+                <div class="open-when-section">
+                    <p class="desk-section-hint">💌 tap a mini envelope whenever you need me 💌</p>
+                    <div class="open-when-grid">
+                        <button class="open-when-card" onclick="openKeepsakeNote(0)">
+                            <span class="ow-seal">♥</span>
+                            <strong>Open when...</strong>
+                            <span>you miss me</span>
+                        </button>
+                        <button class="open-when-card" onclick="openKeepsakeNote(1)">
+                            <span class="ow-seal">♥</span>
+                            <strong>Open when...</strong>
+                            <span>you had a long day</span>
+                        </button>
+                        <button class="open-when-card" onclick="openKeepsakeNote(2)">
+                            <span class="ow-seal">♥</span>
+                            <strong>Open when...</strong>
+                            <span>you need a smile</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RETURN TO MEMORY BOOK BUTTON -->
+                 <button class="roll-credits-btn" onclick="openCreditsFinale()">
+    ROLL END CREDITS 🎬
+</button>
+                <button class="desk-back-btn" onclick="backFromScrapbookToBook()">
+                    ← Back to Memory Book
+                </button>
+
+            </div>
+        </div>
+
+    </section>
+<!-- =========================================================
+     SCREEN 7: POST-CREDITS SCENE & SIBALOM BOARDING PASS
+     ========================================================= -->
+<div id="creditsFinaleScreen" class="screen credits-finale-screen hidden">
+    <div class="credits-theater-wrap">
+        <p class="credits-badge">POST-CREDITS SCENE · DEC 8, 2026</p>
+
+        <!-- Rolling Film Credits Stage -->
+        <div class="credits-roll-window">
+            <div class="credits-roll-track" id="creditsRollTrack">
+                <p class="credit-role">A NOIR FRAMES ARCHIVE PRODUCTION</p>
+                <h2 class="credit-main-title">OUR LITTLE FOREVER</h2>
+
+                <div class="credit-pair">
+                    <span>WRITTEN &amp; DIRECTED BY</span>
+                    <strong>Angelo Soterania</strong>
+                </div>
+                <div class="credit-pair">
+                    <span>STARRING &amp; INSPIRATION</span>
+                    <strong>Ashely</strong>
+                </div>
+                <div class="credit-pair">
+                    <span>FILMED ON LOCATION</span>
+                    <strong>Davao City · Sibalom, Antique</strong>
+                </div>
+                <div class="credit-pair">
+                    <span>ORIGINAL SOUNDTRACK</span>
+                    <strong>Every Late-Night Call &amp; Song</strong>
+                </div>
+                <div class="credit-pair">
+                    <span>EXECUTIVE PRODUCER</span>
+                    <strong>900+ Kilometers of Patience &amp; Love</strong>
+                </div>
+
+                <p class="credit-fin">— FIN · HAPPY BIRTHDAY, MY LOVE —</p>
+            </div>
+        </div>
+
+        <!-- Keepsake Boarding Pass -->
+        <div class="boarding-pass-card" id="boardingPassCard">
+            <div class="bp-top-band">
+                <span>OFFICIAL KEEPSAKE PASS</span>
+                <span>NOIR AIRWAYS · FLT 1208</span>
+            </div>
+
+            <div class="bp-route-row">
+                <div class="bp-city">
+                    <strong>DVO</strong>
+                    <span>DAVAO CITY</span>
+                </div>
+                <div class="bp-plane-line">
+                    <i>✈</i>
+                </div>
+                <div class="bp-city right">
+                    <strong>SBL</strong>
+                    <span>SIBALOM, ANTIQUE</span>
+                </div>
+            </div>
+
+            <div class="bp-perforation"></div>
+
+            <div class="bp-details-grid">
+                <div>
+                    <label>PASSENGER</label>
+                    <span>ANGELO SOTERANIA</span>
+                </div>
+                <div>
+                    <label>DESTINATION</label>
+                    <span>ASHELY'S ARMS</span>
+                </div>
+                <div>
+                    <label>DEPARTURE</label>
+                    <span>SOON ♥</span>
+                </div>
+                <div>
+                    <label>SEAT</label>
+                    <span>BESIDE YOU</span>
+                </div>
+            </div>
+
+            <!-- Interactive Stamp Overlay -->
+            <div class="bp-stamp" id="bpStamp">
+                APPROVED FOR DEPARTURE ♥<br>
+                <small>SEE YOU IN SIBALOM</small>
+            </div>
+
+            <button class="bp-stamp-btn" id="bpStampBtn" onclick="stampBoardingPass()">
+                TAP TO STAMP BOARDING PASS 🎟️
+            </button>
+        </div>
+
+        <p class="credits-screenshot-hint" id="creditsHint">
+            Stamp your ticket &amp; send me a screenshot so I know you made it to the end ♥
+        </p>
+
+        <div class="credits-action-row">
+            <button class="credits-secondary-btn" onclick="backToScrapbookDesk()">
+                ← BACK TO LETTER
+            </button>
+            <button class="credits-replay-btn" onclick="replayEntireArchive()">
+                ↻ REPLAY FROM START
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- PHOTO CLOSE-UP MODAL -->
+    <div class="photo-modal hidden" id="photoModal" onclick="closePhotoModal()">
+        <div class="photo-modal-card" onclick="event.stopPropagation()">
+            <div class="modal-photo-frame" id="modalPhotoFrame">Photo 1</div>
+            <p class="modal-caption" id="modalCaption">Memory #1</p>
+            <button class="modal-close-btn" onclick="closePhotoModal()">CLOSE PREVIEW</button>
+        </div>
+    </div>
+
+    <!-- "OPEN WHEN..." KEEPSAKE NOTE MODAL -->
+    <div class="photo-modal hidden" id="keepsakeModal" onclick="closeKeepsakeModal()">
+        <div class="keepsake-paper-modal" onclick="event.stopPropagation()">
+            <span class="keepsake-tag" id="keepsakeTag">OPEN WHEN YOU MISS ME</span>
+            <p class="keepsake-body" id="keepsakeBody">Note text here</p>
+            <span class="keepsake-sign">— Always yours, Angelo ♥</span>
+            <button class="modal-close-btn" onclick="closeKeepsakeModal()">FOLD BACK INTO POCKET</button>
+        </div>
+    </div>
+
+    <!-- AUDIO FILES -->
+    <audio id="bgSong" loop preload="auto">
+        <source src="song.m4a" type="audio/mp4">
+    </audio>
+
+    <audio id="secondSong" loop preload="auto">
+        <source src="song2.m4a" type="audio/mp4">
+    </audio>
+
+    <audio id="voiceMessage" preload="auto">
+        <source src="voice.m4a" type="audio/mp4">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
