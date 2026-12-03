@@ -347,31 +347,31 @@ const bookPages = [
         image: "photo1.jfif",
         photoLabel: "Photo 1",
         caption: "Memory #1",
-        description: "put your descrip here"
+        description: "One of my favorite mirror selfies of us. Even in the simplest moments, being next to you makes everything feel effortless and right. I still catch myself smiling every time I look back at this photo."
     },
     {
         image: "photo2.jfif",
         photoLabel: "Photo 2",
         caption: "Memory #2",
-        description: "put your descrip here"
+        description: "No posed smiles needed—just us being completely ourselves and laughing until we couldn't even keep a straight face for the camera. Moments like this are why I never get tired of hanging out with you."
     },
     {
         image: "photo3.jfif",
         photoLabel: "Photo 3",
         caption: "Memory #3",
-        description: "put your descrip here"
+        description: "Honestly, I still get caught off guard by how effortlessly gorgeous you look in every single frame. Having you right next to me is easily my favorite flex"
     },
     {
         image: "photo4.jfif",
         photoLabel: "Photo 4",
         caption: "Memory #4",
-        description: "put your descrip here"
+        description: "Out of everything I've worked hard for, having you look at me like this will always be my biggest win. Thank you for standing by me through all the late nights, stress, and dreams we're still chasing."
     },
     {
         image: "photo5.jfif",
         photoLabel: "Photo 5",
         caption: "Memory #5",
-        description: "put your descrip here"
+        description: "No matter how many miles sit between us on ordinary days, photos like this remind me how close you always feel. Thank you for being my peace, my favorite person, and my best memory. Here's to every chapter waiting for us next."
     }
 ];
 
